@@ -387,6 +387,39 @@ Two accounts: 92.4 t to buy for the realised year 2026 (mostly for the re-emissi
 250 t in 2086) and 571 t for the program from 2027; available ACE 2026–2125: 11,905 t CO₂e·yr.
 One account: 409 t to buy, available ACE 3,659 t CO₂e·yr.
 
+## 6c. C-sink types (decaying sinks)
+
+Each registered sink has a **C-sink type**, which fixes how it cools (2026-11-27):
+
+| Type | Model | Cooling of *q* t removed in year *j*, in year *j* + *t* |
+|---|---|---|
+| Biochar GPC fraction | permanent | *q* · IRF (as 4.1) |
+| DACCS | permanent | *q* · IRF |
+| Biochar SPC fraction | decaying | *q* · *f*_SPC(*t*) · IRF(*t*) |
+| Construction | temporary, released after *L* years | *q* · IRF, minus the re-emission after *L* years (5.1) |
+| Forest | increasing | to come, with a growth function |
+
+The **semi-persistent carbon (SPC)** fraction of biochar decays within about 1000 years; the
+geologically persistent fraction (GPC) is permanent. Following **Schmidt & Hagemann (2026, eq. 18–19)**
+and their code (https://github.com/ithaka-hp/CH4-offset), the SPC retention is
+
+  *f*_SPC(*t*) = 0.1787 · e^(−0.5337 *t*) + 0.8237 · e^(−0.00997 *t*)  (*t* in years; half left after about 50 years)
+
+and the cooling of an SPC sink is its mass times *f*_SPC(*t*) · IRF(*t*). The ACE in year *k* after the
+vintage is *q* · ∫ from *k* to *k*+1 of *f*_SPC · IRF d*t*, integrated analytically (both are sums of
+exponentials; `GHG.spcIrfInt`). Checks against the paper (all reproduced, tested): ∫ from 0 to 20 of
+*f*_SPC · IRF d*t* = 11.15 years; 675 t of 1000 t SPC are left after 20 years; 122.2 t of SPC offset 1 t
+of biogenic CH₄ (TCE₁₀₀ of CH₄ over 20 years of SPC cooling). 100 t SPC cool 92.8 t CO₂e in the first year,
+40.2 in year 20, 23.5 in year 50 and 11.3 in year 100.
+
+An SPC sink has no lifetime and no end-of-life release: its decay is already in the product with the
+IRF. In the offsetting, held SPC sinks enter the rule-based plans and the optimal bridging with this
+cooling curve (in the cooling of the temporary sinks, in the minimum coverage, the re-emission check and
+the available ACE). The sinks a plan **buys** are still generic permanent or temporary sinks. Example
+(1 t biogenic CH₄ per year 2026–2045, TCE(1), permanent only): to buy 1'602 t without sinks held,
+1'393 t with 300 t SPC held, 1'307 t with 300 t GPC held. Sinks registered before the types
+existed keep the model of their kind (permanent, or temporary with a lifetime).
+
 ## 7. Results shown
 
 - **Chart:** the emissions' ACE stacked by gas above the axis. Below the axis: the cooling of the
