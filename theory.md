@@ -7,6 +7,9 @@ Ithaka Institute · draft, first version 24 November 2026, this version 27 Novem
 > Ithaka Institute (2026). *The GHG Calculator and Register: theory of the calculations.* Version of
 > 27 November 2026 (draft). https://ghg.ithaka-institute.org/docs
 >
+> Version history: https://github.com/ithaka-hp/ghg-calculator (every earlier version is kept there,
+> marked with the period in which it was the valid reference).
+>
 > Licence: [Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/),
 > as Wikipedia: you may copy, share and adapt it, with this reference and under the same licence.
 > A DOI follows with the final version.
@@ -443,6 +446,9 @@ just-in-time buying already covers about two thirds of each year's warming.
 >
 > Ithaka Institute (2026). *The GHG Calculator and Register: theory of the calculations.* Version of
 > 27 November 2026 (draft). https://ghg.ithaka-institute.org/docs
+>
+> Version history: https://github.com/ithaka-hp/ghg-calculator (every earlier version is kept there,
+> marked with the period in which it was the valid reference).
 >
 > Licence: [Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/),
 > as Wikipedia: you may copy, share and adapt it, with this reference and under the same licence.

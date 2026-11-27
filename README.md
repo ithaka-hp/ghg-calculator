@@ -16,8 +16,9 @@ the files of the tool where each formula is implemented.
 Ithaka Institute (2026). *The GHG Calculator and Register: theory of the calculations.* Version of
 27 November 2026 (draft). https://ghg.ithaka-institute.org/docs
 
-A DOI follows with the final version. Earlier versions stay available in the history of this
-repository.
+Version history: every earlier version is kept in [versions/](versions/), marked with the period
+in which it was the valid reference; the list is in [VERSIONS.md](VERSIONS.md). Each version also has a
+git tag (`v<date>`). A DOI follows with the final version.
 
 ## Licence
 
