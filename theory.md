@@ -311,8 +311,15 @@ express the expected development of each kind of sink.
 
 ## 6a. Register: C-sinks held
 
-A **sink portfolio** holds C-sinks already bought: permanent or temporary, t CO₂, year of removal,
-and for a temporary sink its lifetime (it re-emits all of it at the start of year + lifetime). An
+A **sink portfolio** holds C-sinks already bought: permanent or temporary, t CO₂, **vintage** (the
+year of removal, not the year of purchase), and for a temporary sink its lifetime (it re-emits all of
+it at the start of vintage + lifetime).
+
+**Vintage.** A sink is a negative CO₂ pulse in its vintage year (4.1). For a past vintage, only the
+cooling it still exerts in each year counts, with the decayed response: 100 t removed in 2010 cool
+61.5 t CO₂e in 2026 and 58.5 t CO₂e in 2030, 100 t removed in 2026 cool 96.8 and 80.7 t CO₂e. Cooling
+before the start year offsets nothing (4.2). A 1 t CH₄ (biogenic) pulse in 2026 under TCE(1) then needs
+14.4 t of additional permanent sinks with 100 t of vintage 2026 held, but 50.9 t with vintage 2010. An
 **offsetting scenario** uses one or more sink portfolios, each with a **share** in %: that share of
 every sink counts for the emissions of the scenario (one or more emission portfolios, pooled, and
 the scenario's own emissions). Scenarios are for testing, not a register: a sink portfolio can be
@@ -362,6 +369,13 @@ also belongs to the realised account. The projected emissions get a **purchase p
 own under the same rule (permanent only, one bridge or optimal bridging), bought just in time.
 What the realised account does not need of the sinks held is available ACE. The two accounts add
 up linearly, like the separate methane account under TCE(20).
+
+**Planned sinks** (2026-11-27). Like sustained emissions, C-sinks can be planned into the future:
+a sink with a vintage after *C* starts to cool only in its vintage year. It belongs to the program
+for the future, so it counts in the projected account, while sinks of vintage up to *C* count in
+the realised account. Example (TCE(1), permanent only, start 2026): 1 t biogenic CH₄ per year
+2026–2045 needs 1'666.5 t of permanent sinks; with 100 t planned for 2035 it needs 1'566.9 t, and the
+purchase of 2035 (84.0 t) falls away. In the realised account the same planned sink would not help.
 
 **Option "sinks held may also cover future emissions".** Then everything is one account: the sinks
 held also serve the projected emissions in the years they need it, with the response left from
