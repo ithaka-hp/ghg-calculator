@@ -5,7 +5,7 @@ Ithaka Institute · draft, first version 24 November 2026, this version 27 Novem
 > **How to cite this document**
 >
 > Ithaka Institute (2026). *The GHG Calculator and Register: theory of the calculations.* Version of
-> 27 November 2026 (draft). https://ghg.ithaka-institute.org/docs
+> 28 November 2026 (draft). https://ghg.ithaka-institute.org/docs
 >
 > Version history: https://github.com/ithaka-hp/ghg-calculator (every earlier version is kept there,
 > marked with the period in which it was the valid reference).
@@ -155,24 +155,25 @@ sinks cover at least a share *m* of that year's warming:
 
 *m* = 0 is the period rule alone, *m* = 1 is the same as TCE(1). Default: *m* = 50 %.
 
-### 4.3a Just in time: no sink ahead of need
+### 4.3a Everything on the table at the period start
 
-Money is scarce, loses value through inflation, and money spent early earns no interest. Sinks are
-therefore bought **only for emissions that have already happened, and no later than in the year of
-the emission**. In every year *t* of a period *p* = [*a*, *e*):
+At the start of each period *p* = [*a*, *e*) the sinks for **all emissions of the period** are
+bought (decision 2026-11-27). Each tonne then counts with all its cooling years in the period, and its
+cooling after the period end counts in the following periods. Sinks held count first; only the gap
+is bought. With TCE(1) every year is its own period.
 
-  Σ_{τ∈p} cooling(τ) of the sinks bought up to *t* − Σ_{τ∈p} warming(τ) of the re-emissions up to *t*
-  = Σ_{τ∈p} ACE(τ) of the emissions released up to *t*
+**Why not "just in time"** (the rule from 2026-11-24 to 2026-11-27: buy each year only for the
+emissions that have happened). Within a period a tonne counts only for its cooling years up to the
+period end. A tonne bought in the last year of a TCE(20) period counts for one year, but must offset
+the strong first-year warming of that year's methane; its later cooling falls into periods that may
+not need it. So just in time bought more tonnes for longer periods than for shorter ones, an artefact
+of the delivery rule. Example, 1 t biogenic CH₄ per year 1900–2099 at −1 %/yr, start 2026, permanent
+sinks: TCE(1) 593 t, TCE(20) 768 t with just in time, 588 t at the period start. At the period start,
+a longer period never needs more tonnes (checked in the tests for a pulse, a sustained and a
+legacy emission).
 
-The left side may be larger only when older sinks still have surplus cooling; new sinks are never
-bought for emissions that come later in the period.
-
-- **Not earlier:** the old rule bought at the start of a period for all emissions of the period, so
-  money was spent up to *H* − 1 years ahead (Swiss Cattle: 128 Mt in 2026 for 2026–2045).
-- **Not later:** a tonne bought later has fewer cooling years left in the period, so more tonnes
-  would be needed. Buying in the year of the emission gives the least sink that still keeps the
-  TCE(*H*) of the period at net zero.
-- With TCE(1) the rule is the same as before: every year is its own period.
+Variable sinks (for example forest growth) fit the same rule: a sink contracted at the period start
+counts with its own yearly cooling series in the period.
 - Just-in-time buying needs more tonnes than buying the whole period ahead (Swiss Cattle,
   permanent only: 233 Mt instead of 223 Mt), but each payment is made only when its emission
   happens.
@@ -269,11 +270,8 @@ lifetime also applies to the one-bridge plan.
 
 It minimises the cost (section 6) subject to:
 
-1. just in time (4.3a), for every year *t* of a period: a lower bound (the sinks bought up to *t*
-   cover the emissions released up to *t* over the period; at the period end this is the TCE(*H*)
-   balance of 4.3) and an upper bound (the sinks bought in the period cover no more than that, plus
-   0.1 % tolerance for the solver; where the minimum coverage or the permanent share needs more, a
-   very expensive slack allows it),
+1. the TCE(*H*) balance of 4.3 in every period (sinks may be bought in any year; buying at the
+   period start gives the most cooling per tonne in the period, 4.3a),
 2. the minimum coverage of 4.3, if set,
 3. the permanent share, if set: in every year, permanent sinks alone cool at least a share *s* of
    the emissions' ACE,
@@ -328,7 +326,7 @@ used in any number of scenarios, so double counting is not checked yet; the futu
 **Calculation.** The sinks held are fixed CO₂ pulses (negative at removal, positive at the
 re-emission of a temporary sink). They count first, under all rules of sections 4 and 5: TCE(*H*)
 balance, minimum coverage, and each re-emission balanced in its own year (5.2), also the
-re-emissions of sinks held. What is still missing is bought just in time (4.3a), with permanent
+re-emissions of sinks held. What is still missing is bought at the period start (4.3a), with permanent
 sinks only, one bridge or optimal bridging. In optimal bridging the sinks held cost nothing and do
 not count against "not ahead of need". With methane under TCE(20), the sinks held are split
 between the methane and the other-gas account in proportion to their TCE over the first 100 years
@@ -366,7 +364,7 @@ exactly the pulses, and so the ACE, of the whole emission (`GHG.splitAtYear`, te
 vintage (the year of removal). On 1 January 2027 the sinks of vintage 2026 therefore still cover
 the emissions of 2026 with their full response from 2026. The re-emission of a temporary sink held
 also belongs to the realised account. The projected emissions get a **purchase program** of their
-own under the same rule (permanent only, one bridge or optimal bridging), bought just in time.
+own under the same rule (permanent only, one bridge or optimal bridging), bought at the period start.
 What the realised account does not need of the sinks held is available ACE. The two accounts add
 up linearly, like the separate methane account under TCE(20).
 
@@ -436,17 +434,15 @@ existed keep the model of their kind (permanent, or temporary with a lifetime).
 ## 8. Example: Swiss Cattle CH₄
 
 Biogenic methane, 135,000 t in 2026, for 50 years at −1 %/yr, start year 2026, methane TCE(20),
-default prices, no price changes, lifetimes 10/20/30/50 years, minimum coverage 50 %, just in time:
+default prices, no price changes, minimum lifetime 20 years, minimum coverage 50 %, period start:
 
 | Plan | Permanent | Temporary | Cost | Bought in 2026 |
 |---|---|---|---|---|
-| Permanent sinks only | 233 Mt | – | € 35.0 bn | 10.4 Mt |
-| Optimal bridging (minimum lifetime 20 years) | 102 Mt | 133 Mt, stored 20–62 years | € 28.9 bn | 10.4 Mt |
+| Permanent sinks only | 223 Mt | – | € 33.4 bn | 128 Mt |
+| Optimal bridging (minimum lifetime 20 years) | 124 Mt | 104 Mt, stored 29–46 years | € 27.7 bn | 124 Mt |
 
-Before the just-in-time rule (buying at the period start): 223 Mt and € 33.4 bn permanent only,
-€ 27.7 bn optimal, with 124–128 Mt bought in 2026. Just in time spreads the purchases over the years
-of the emissions (about 10–12 Mt per year). The 50 % minimum coverage does not bind here, because
-just-in-time buying already covers about two thirds of each year's warming.
+With the just-in-time rule (2026-11-24 to 27) the same plans cost € 35.0 bn and € 28.9 bn
+(233 Mt permanent only).
 
 ---
 
@@ -463,7 +459,7 @@ just-in-time buying already covers about two thirds of each year's warming.
 | 2026-11-24 | No general discount rate; separate yearly price changes for permanent and temporary sinks. |
 | 2026-11-24 | Temporary sinks in any year, any lifetime; each re-emission balanced in its own year by new removals or by excess cooling of older sinks (5.2). |
 | 2026-11-24 | Excess cooling may come from permanent and from still-stored temporary sinks. |
-| 2026-11-24 | Just in time: sinks are bought only for emissions that have happened, in the year of the emission, never ahead of need (4.3a). |
+| 2026-11-24 | Just in time: sinks are bought only for emissions that have happened, in the year of the emission (replaced 2026-11-27). |
 | 2026-11-24 | Minimum coverage default 50 % for TCE(5) / TCE(20). |
 | 2026-11-25 | Optimal bridging: any lifetime of whole years for temporary sinks; no list of allowed lifetimes. |
 | 2026-11-25 | Minimum lifetime of a temporary sink, default 20 years (shorter storage is a delay, not a sink). |
@@ -471,6 +467,7 @@ just-in-time buying already covers about two thirds of each year's warming.
 | 2026-11-25 | Three pages: emission register, C-sink register, offsetting scenarios. A scenario pools emission portfolios and sink portfolios (with share); nothing is retired, double counting is checked only in the future register. |
 | 2026-11-25 | Realised (to the current year) and projected emissions in separate accounts; sinks held only for the realised ones unless the option allows more (6b). |
 | 2026-11-26 | Matching rules TCE(1), TCE(5), TCE(10), TCE(20) for all gases; the separate "methane over 20 years" switch is removed. |
+| 2026-11-27 | Everything on the table at the period start: sinks for all emissions of a period are bought at its start; just in time is dropped (4.3a). |
 
 ---
 
@@ -478,21 +475,13 @@ just-in-time buying already covers about two thirds of each year's warming.
 
 - How the register books the yearly re-emission check (one line per re-emission year, per account).
 - References with DOIs for all sources, in the final version.
-- **Longer periods do not always need fewer sinks** (found 2026-11-26, permanent sinks, just in
-  time, rule-based). One pulse of 1 t biogenic CH₄ in 2026: 114 t (TCE(1)), 107 t (TCE(5)), 96 t
-  (TCE(10)), 77 t (TCE(20)). But 1 t/yr from 1900 for 200 years at −1 %/yr: 593, 614, 634, 768 t;
-  50 years from 2026: 1'799, 1'845, 2'003, 1'728 t. Likely cause: with just-in-time buying, the
-  emissions that have already happened (including those before the start year) must be covered for
-  the whole rest of their period at once, so permanent sinks are bought for warming that decays within
-  the period, and the surplus left afterwards is not used as well as with yearly matching. To discuss
-  whether the period rule should count the surplus differently.
 
 ---
 
 > **How to cite this document**
 >
 > Ithaka Institute (2026). *The GHG Calculator and Register: theory of the calculations.* Version of
-> 27 November 2026 (draft). https://ghg.ithaka-institute.org/docs
+> 28 November 2026 (draft). https://ghg.ithaka-institute.org/docs
 >
 > Version history: https://github.com/ithaka-hp/ghg-calculator (every earlier version is kept there,
 > marked with the period in which it was the valid reference).
